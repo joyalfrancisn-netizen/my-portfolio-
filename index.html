@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Website</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+    }
+
+    /* Login Page */
+    .login-container {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1e3a8a, #0f172a);
+    }
+
+    .login-box {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      width: 300px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #22c55e;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .hidden { display: none; }
+
+    header {
+      background: #1e293b;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .hero {
+      padding: 25px;
+      text-align: center;
+      background: #111c33;
+      border-bottom: 1px solid #334155;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .highlight {
+      color: #38bdf8;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 20px;
+      border-bottom: 1px solid #334155;
+    }
+
+    h2 {
+      color: #38bdf8;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    a {
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="login-container" id="loginPage">
+  <div class="login-box">
+    <h2>Login</h2>
+    <input type="email" id="email" placeholder="Email Address" />
+    <input type="tel" id="phone" placeholder="Phone Number" />
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="mainPage" class="hidden">
+  <header>My Portfolio</header>
+
+  <section class="hero">
+    <h1>Hi I'm <span class="highlight">Joyal francis N</span></h1>
+    <p>Focused on building real-world skills,developing practical projects, and growing steadily into a strong software developer</p>
+  </section>
+
+  <section>
+    <h2>About Me</h2>
+    <div class="card">
+      I am a passionate Computer Science student learning web development and programming improving myself through real projects and consistent practice in coding.
+    </div>
+  </section>
+
+  <!-- AGE CALCULATOR UPDATED -->
+  <section>
+    <h2>Age Calculator</h2>
+    <div class="card">
+      <p>Enter Date of Birth:</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <input type="number" id="day" placeholder="DD" min="1" max="31" style="width:80px;" />
+        <input type="number" id="month" placeholder="MM" min="1" max="12" style="width:80px;" />
+        <input type="number" id="year" placeholder="YYYY" style="width:120px;" />
+      </div>
+      <button onclick="calcAge()">Calculate Age</button>
+      <p id="ageResult"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mark Calculator (3 Subjects)</h2>
+    <div class="card">
+      <input type="number" id="m1" placeholder="Subject 1" />
+      <input type="number" id="m2" placeholder="Subject 2" />
+      <input type="number" id="m3" placeholder="Subject 3" />
+      <button onclick="calcMarks()">Calculate</button>
+      <p id="markResult"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <div class="card">
+      HTML, CSS, JavaScript, C Programming, Problem Solving
+    </div>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <div class="card">
+      Gmail: <a href="mailto:joyalfrancisn@gmail.com">joyalfrancisn@gmail.com</a><br/>
+      Phone: +91 9633376265<br/>
+      <a href="https://www.linkedin.com/in/joyal-francis-709186391/target="_blank">LinkedIn</a> | 
+      <a href="https://github.com/joyalfrancisn-netizen" target="_blank">GitHub</a>
+    </div>
+  </section>
+</div>
+
+<script>
+  function login() {
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+
+    if(email !== "" && phone !== ""){
+      document.getElementById("loginPage").style.display = "none";
+      document.getElementById("mainPage").classList.remove("hidden");
+    } else {
+      alert("Please enter email and phone number");
+    }
+  }
+
+  function calcAge() {
+    let d = parseInt(document.getElementById("day").value);
+    let m = parseInt(document.getElementById("month").value);
+    let y = parseInt(document.getElementById("year").value);
+
+    if(!d || !m || !y){
+      document.getElementById("ageResult").innerText = "Please enter full DOB";
+      return;
+    }
+
+    let today = new Date();
+    let birthDate = new Date(y, m - 1, d);
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+    let monthDiff = today.getMonth() - birthDate.getMonth();
+
+    if(monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())){
+      age--;
+    }
+
+    document.getElementById("ageResult").innerText = "Your age is " + age;
+  }
+
+  function calcMarks() {
+    let m1 = parseFloat(document.getElementById("m1").value);
+    let m2 = parseFloat(document.getElementById("m2").value);
+    let m3 = parseFloat(document.getElementById("m3").value);
+
+    let total = m1 + m2 + m3;
+    let percentage = (total / 300) * 100;
+
+    document.getElementById("markResult").innerText = 
+      "Total: " + total + " | Percentage: " + percentage.toFixed(2) + "%";
+  }
+</script>
+
+</body>
+</html>
